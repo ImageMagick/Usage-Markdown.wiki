@@ -1,4 +1,7 @@
 # Markdown Definitions for ImageGeneration
+
+# Markdown-CodeBlock Instructions
+
 Overview of Markdown CodeBlock attributes for managing the behavior of image generation scripts.
 
 ## Skip CodeBlocks
@@ -36,3 +39,9 @@ Many instances of CodeBlocks just need a quick set-up command, or perhaps a foll
     ~~~{data-preamble="convert rose: rose.png" data-postamble="convert example.stdout.txt info.txt.gif"}
     identify -verbose rose.png > example.stdout.txt
     ~~~
+
+# Pandoc LUA writer
+
+Pandoc offers the ability to define custom document writers. For image generation, we can ignore all document elements except CodeBlocks, and determine expected behavior by evaluating the attributes of given element.
+
+The custom document writer can be found @ [`_writers/script.lua`](https://github.com/ImageMagick/usage-markdown/blob/master/_writers/script.lua), and is expected to be a "work-in-progress" for the near future.
